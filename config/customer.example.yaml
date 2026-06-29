@@ -1,0 +1,17 @@
+# 고객 환경 템플릿 — 복사해서 customer.yaml 로 채우세요
+customer:
+  name: "Acme Corp"
+  industry: "manufacturing"      # finance/manufacturing/public/etc
+  language: "ko"
+  license: "M365 E5 + Copilot"   # E3 / E5 / Copilot 유무
+  network: "방화벽: *.microsoft.com 허용, 일부 외부 차단"
+  apps: ["Teams", "Outlook", "Excel"]
+agent:
+  name: "Copilot 도우미"
+  scope: "사내 사용자 Copilot 사용/라이선스/보안 문의 1차 대응"
+  tone: "간결, 정중, 과장 없음"
+sources:
+  public: "sources/public"
+  internal: ""                   # 내부버전만: sources/internal 경로 입력
+publish:
+  teams: false                   # true면 hooks/webhook.txt 필요

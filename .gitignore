@@ -1,0 +1,6 @@
+sources/internal/
+out/
+config/customer.yaml
+hooks/webhook.txt
+__pycache__/
+*.pyc
