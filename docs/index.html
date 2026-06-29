@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Copilot 물어보살 빌더</title>
+<title>Copilot에게 무엇이든 물어보살</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%AE%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -41,20 +42,22 @@
   th{color:var(--sub);font-weight:500}
   .note{background:#fff8e6;border:1px solid #f0e2b0;border-radius:8px;padding:12px 16px;font-size:14px;color:var(--warn)}
   footer{padding:34px 0 60px;color:var(--sub);font-size:13px}
+  .orb{font-size:30px;margin-right:6px;vertical-align:-3px;display:inline-block;animation:float 3s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
   @media(max-width:640px){.grid{grid-template-columns:1fr}h1{font-size:27px}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <div class="klabel">GHCP Harnessathon · Track 02</div>
-  <h1>Copilot 물어보살 빌더</h1>
+  <h1><span class="orb">🔮</span> Copilot에게 무엇이든 물어보살</h1>
   <p class="lede">고객 환경에 맞는 “Copilot에 대해 무엇이든 물어보살” 에이전트를 만들 수 있게 가이드하고, 빠르게 바뀌는 Copilot 정보를 자동으로 따라잡아 항상 최신으로 유지하는 하네스.</p>
   <div class="meta">소스 · <a href="https://github.com/ltnalsxl/ask-copilot-builder">github.com/ltnalsxl/ask-copilot-builder</a></div>
 </div></header>
 
 <section><div class="wrap">
   <h2>풀려는 문제</h2>
-  <p>Copilot은 갱신 주기가 빠릅니다. 그 변화를 따라잡아 직원에게 정확히 전달하는 일은 고객사 IT팀과 이를 지원하는 현장 모두의 상시 부담입니다. 도입 직후 IT팀에는 “내 라이선스로 뭐가 되나, Teams에서 왜 안 보이나, 보안은 괜찮나” 같은 문의가 몰리고, 이 병목이 사용 확산의 허들이 됩니다.</p>
+  <p>Copilot은 빠르게 발전하며 새로운 기능이 계속 더해집니다. 그 변화를 따라잡아 직원에게 정확히 전달하는 일은 고객사 IT팀과 이를 지원하는 현장 모두의 상시 부담입니다. 도입 직후 IT팀에는 “내 라이선스로 뭐가 되나, Teams에서 왜 안 보이나, 보안은 괜찮나” 같은 문의가 몰리고, 이 병목이 사용 확산의 허들이 됩니다.</p>
   <p class="muted">에이전트를 하나 만드는 것은 어렵지 않습니다. 공개 웹 소스 한도로 커버리지가 얕고, 출처가 빠지거나 라이선스·과금에 잘못 답하기 쉬우며, 고정 문서로 관리하면 금세 낡는다는 점이 진짜 문제입니다.</p>
 </div></section>
 
@@ -99,9 +102,9 @@ copilot -p "skills/verify.md 절차로 검증, 사람 확인 항목 표시"</cod
   <h2>누가 쓰나</h2>
   <table>
     <tr><th>대상</th><th>가치</th></tr>
-    <tr><td>현장 담당</td><td>고객마다 처음부터 만들던 작업을 분 단위로</td></tr>
-    <tr><td>고객 IT팀</td><td>repo 받아 직접 구축·운영(자립)</td></tr>
-    <tr><td>동료·파트너</td><td>config만 바꿔 재사용·확산</td></tr>
+    <tr><td>도입 지원 담당(CSA·파트너)</td><td>고객마다 처음부터 만들던 작업을 분 단위로</td></tr>
+    <tr><td>Copilot 도입사 IT팀</td><td>repo 받아 직접 구축·운영(자립)</td></tr>
+    <tr><td>동료 CSA·외부 파트너</td><td>config만 바꿔 재사용·확산</td></tr>
   </table>
   <div style="margin-top:18px">
     <span class="tag">Copilot Studio</span><span class="tag">GitHub Copilot CLI</span><span class="tag">Learn Docs MCP</span><span class="tag">GitHub Actions</span><span class="tag">로우코드</span>
