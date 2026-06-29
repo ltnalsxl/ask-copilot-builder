@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Copilot에게 무엇이든 물어보살</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%AE%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1b1b1b; --sub:#5b5b5b; --line:#e6e6e3; --bg:#fbfbf9;
+    --card:#fff; --accent:#2b5797; --accent2:#107c41; --warn:#8a6d00; --mut:#f1f1ee;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Noto Sans KR",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:0 24px}
+  header{border-bottom:1px solid var(--line);padding:64px 0 40px}
+  .klabel{font-size:13px;letter-spacing:.18em;color:var(--sub);text-transform:uppercase}
+  h1{font-size:34px;line-height:1.3;margin:14px 0 10px;font-weight:700}
+  .lede{font-size:18px;color:var(--sub);max-width:620px}
+  .meta{margin-top:22px;font-size:14px;color:var(--sub)}
+  .meta a{color:var(--accent);text-decoration:none;border-bottom:1px solid #cdd8ea}
+  section{padding:44px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:22px;margin:0 0 18px;font-weight:700}
+  h3{font-size:16px;margin:24px 0 8px}
+  p{margin:0 0 14px}
+  .muted{color:var(--sub)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+  .card h4{margin:0 0 6px;font-size:15px}
+  .card p{margin:0;font-size:14px;color:var(--sub)}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 6px}
+  .step{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:14px;font-weight:500}
+  .arrow{color:#b5b5b0;font-size:18px}
+  .tag{display:inline-block;background:var(--mut);border-radius:6px;padding:2px 8px;font-size:12px;color:var(--sub);margin:2px 4px 2px 0}
+  ol{padding-left:20px} li{margin:6px 0}
+  pre{background:#1e1e1e;color:#e8e8e8;border-radius:10px;padding:16px 18px;overflow:auto;font-size:13px;line-height:1.6}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--sub);font-weight:500}
+  .note{background:#fff8e6;border:1px solid #f0e2b0;border-radius:8px;padding:12px 16px;font-size:14px;color:var(--warn)}
+  footer{padding:34px 0 60px;color:var(--sub);font-size:13px}
+  .orb{font-size:30px;margin-right:6px;vertical-align:-3px;display:inline-block;animation:float 3s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  @media(max-width:640px){.grid{grid-template-columns:1fr}h1{font-size:27px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="klabel">GHCP Harnessathon · Track 02</div>
+  <h1><span class="orb">🔮</span> Copilot에게 무엇이든 물어보살</h1>
+  <p class="lede">고객 환경에 맞는 “Copilot에 대해 무엇이든 물어보살” 에이전트를 만들 수 있게 가이드하고, 빠르게 바뀌는 Copilot 정보를 자동으로 따라잡아 항상 최신으로 유지하는 하네스.</p>
+  <div class="meta">소스 · <a href="https://github.com/ltnalsxl/ask-copilot-builder">github.com/ltnalsxl/ask-copilot-builder</a></div>
+</div></header>
+
+<section><div class="wrap">
+  <h2>풀려는 문제</h2>
+  <p>Copilot은 기능 업데이트가 잦고 릴리스 주기가 짧습니다. 그 변화를 따라잡아 직원에게 정확히 전달하는 일은 고객사 IT팀과 이를 지원하는 현장 모두의 상시 부담입니다. 도입 직후 IT팀에는 “내 라이선스로 뭐가 되나, Teams에서 왜 안 보이나, 보안은 괜찮나” 같은 문의가 몰리고, 이 병목이 사용 확산의 허들이 됩니다.</p>
+  <p class="muted">에이전트를 하나 만드는 것은 어렵지 않습니다. 공개 웹 소스 한도로 커버리지가 얕고, 출처가 빠지거나 라이선스·과금에 잘못 답하기 쉬우며, 고정 문서로 관리하면 금세 낡는다는 점이 진짜 문제입니다.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>동작 흐름</h2>
+  <div class="flow">
+    <span class="step">customer.yaml</span><span class="arrow">→</span>
+    <span class="step">수집</span><span class="arrow">→</span>
+    <span class="step">생성</span><span class="arrow">→</span>
+    <span class="step">검증</span><span class="arrow">→</span>
+    <span class="step">Studio</span><span class="arrow">→</span>
+    <span class="step">최신화</span>
+  </div>
+  <p class="muted">고객 환경만 채우면 공식 문서를 정리·검증해 Copilot Studio 패키지로 내보내고, 이후 변경을 추적해 PR과 Teams 알림으로 최신을 유지합니다.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>구성</h2>
+  <div class="grid">
+    <div class="card"><h4>Skills</h4><p>gather · build-agent · verify · refresh · publish</p></div>
+    <div class="card"><h4>Policy</h4><p>출처 강제 · 과장 금지 · 라이선스/과금은 사람 확인</p></div>
+    <div class="card"><h4>Hooks</h4><p>Teams 공지 · GitHub Actions 주기 실행</p></div>
+    <div class="card"><h4>산출물</h4><p>import 가능한 BotDefinition + knowledge · eval · setup</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>쓰는 법</h2>
+  <ol>
+    <li>config/customer.yaml에 산업·라이선스·언어·톤 입력</li>
+    <li>CLI로 패키지 생성 · 검증</li>
+    <li>Copilot Studio에 import → 채널 연결 → 게시</li>
+    <li>변경 감지 시 PR 검토 후 머지(라이선스 등 민감 항목은 사람 확인)</li>
+  </ol>
+  <pre><code>cp config/customer.example.yaml config/customer.yaml
+copilot -p "skills/build-agent.md 절차로 out/ 패키지 생성"
+copilot -p "skills/verify.md 절차로 검증, 사람 확인 항목 표시"</code></pre>
+  <div class="note">시연 데모는 공개 소스만 참조합니다. 사내 FAQ가 필요하면 sources/internal에 두고 로컬에서만 연결합니다.</div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>누가 쓰나</h2>
+  <table>
+    <tr><th>대상</th><th>가치</th></tr>
+    <tr><td>현장 담당</td><td>고객마다 처음부터 만들던 작업을 분 단위로</td></tr>
+    <tr><td>고객 IT팀</td><td>repo 받아 직접 구축·운영(자립)</td></tr>
+    <tr><td>동료·파트너</td><td>config만 바꿔 재사용·확산</td></tr>
+  </table>
+  <div style="margin-top:18px">
+    <span class="tag">Copilot Studio</span><span class="tag">GitHub Copilot CLI</span><span class="tag">Learn Docs MCP</span><span class="tag">GitHub Actions</span><span class="tag">로우코드</span>
+  </div>
+</div></section>
+
+<footer><div class="wrap">물어보살 = 직원이 Copilot에 대해 무엇이든 묻는 1차 창구. 이 하네스는 그 창구를 만들고 최신으로 유지합니다.</div></footer>
+</body>
+</html>
