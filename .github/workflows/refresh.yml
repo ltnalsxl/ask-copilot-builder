@@ -1,0 +1,11 @@
+name: refresh
+on:
+  schedule: [{ cron: "0 0 * * 1" }]   # 매주 월요일
+  workflow_dispatch:
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "refresh skill: 공식 문서 변경 감지 → out/ 비교 → 갱신 PR 제안 (사람 머지)"
+      # 실제: Copilot CLI로 skills/refresh.md 실행 후 PR 생성

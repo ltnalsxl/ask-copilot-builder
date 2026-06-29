@@ -15,4 +15,4 @@
 - 문서가 충돌하면 사용자에게 먼저 확인.
 
 ## skill 순서
-gather → build-agent → verify → publish. 새 문의는 grow-from-inbox로 반영 후 재생성.
+gather → build-agent → verify → publish. 최신화: refresh(공개 업데이트) + grow-from-inbox(새 문의) → 재생성.
