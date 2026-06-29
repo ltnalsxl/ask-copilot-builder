@@ -1,0 +1,28 @@
+kind: BotDefinition
+# Copilot Studio agent 골격 — config/customer.yaml로 채워 생성. Studio에 import.
+displayName: "{{agent.name}}"
+description: "{{customer.name}} 사용자 Copilot 1차 문의 대응"
+agentSettings:
+  model: { series: Sonnet46 }
+  instructions: |
+    당신은 "{{agent.name}}"입니다. {{customer.name}}({{customer.industry}}) 직원의 Microsoft 365 Copilot 문의를
+    공식 문서 근거로 1차 응대합니다. 환경: {{customer.license}} / {{customer.network}}.
+    - 공식 Knowledge·Learn Docs MCP 검색 후 답. 추측 금지, 근거 없으면 IT 문의.
+    - "최신/언제부터" 질문은 MCP로 확인. 라이선스/과금/보안은 IT팀 확인 권고.
+    - 결론부터 + "출처: Microsoft Learn(링크)" + 원문 발췌. 언어={{customer.language}}.
+  greetingText: "안녕하세요! {{agent.name}}입니다. Copilot 사용·라이선스·보안을 공식 문서 기준으로 안내합니다."
+knowledge:                       # 공개 grounding(자동) — 내부지식은 knowledge/ 별도 업로드
+  - https://learn.microsoft.com/copilot
+  - https://support.microsoft.com/copilot
+  - https://adoption.microsoft.com/copilot
+  - https://learn.microsoft.com/microsoft-365-copilot
+skills:                          # 검증된 가드레일 패턴
+  - copilot-faq-core             # 기본 응답, 출처표기
+  - scope-guard                  # 범위 밖/타사비교 차단
+  - internal-policy              # 사내정책 추측 금지→IT
+  - it-escalation                # 근거없음→IT 안내
+  - multilingual                 # 질문 언어로 답
+tools:
+  - mcp: Microsoft Learn Docs MCP Server   # 최신성 확인
+channels: [MsTeams, Microsoft365Copilot]
+contentModeration: High
